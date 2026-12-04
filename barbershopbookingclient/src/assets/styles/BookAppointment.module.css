@@ -137,6 +137,40 @@
   text-align: center;
 }
 
+.optionCard {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 0.6rem;
+  color: var(--white);
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease;
+  margin-bottom: 0.5rem;
+}
+
+.calendarInput :global(.p-component),
+.calendarInput :global(.p-inputtext) {
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+.calendarInput :global(.p-inputtext) {
+  box-sizing: border-box;
+  min-height: 3.5rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 0.6rem;
+  background: rgb(255 255 255 / 4%);
+  color: var(--white);
+  font: inherit;
+}
+
 @media (max-width: 768px) {
   .optionsGrid {
     grid-template-columns: 1fr;

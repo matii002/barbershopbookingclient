@@ -7,69 +7,39 @@ import { Toast } from "primereact/toast";
 import { useRef } from "react";
 import { useNavigate } from "react-router";
 import { Message } from "primereact/message";
+import { getAllBarberServices } from "@/api/barberService";
+import { useQuery } from "@tanstack/react-query";
+import { getAllEmployees } from "@/api/employee";
+import { Calendar } from "primereact/calendar";
+import { createBooking } from "@/api/booking";
 
 function BookAppointmentPage() {
   const queryClient = useQueryClient();
   const toast = useRef();
   const navigate = useNavigate();
 
-  const getServices = [
-    { id: 1, name: "Haircuts" },
-    { id: 2, name: "Beard Trims" },
-    { id: 3, name: "Shaves" },
-    { id: 4, name: "Hair Coloring" },
-  ];
+  const getServices = useQuery({
+    queryKey: ["barberServices"],
+    queryFn: () => getAllBarberServices(),
+    staleTime: 120000,
+  });
 
-  const getBarbers = [
-    {
-      id: 1,
-      name: "John Smith",
-      img: "https://tse1.explicit.bing.net/th/id/OIP.mDzsfikoyDMd_vVWuXgXzAHaEc?w=1650&h=990&rs=1&pid=ImgDetMain&o=7&rm=3",
-      description:
-        "Specializes in classic and modern men's haircuts. Always pays attention to the perfect finishing touches on every haircut and beard, helping each client look confident and stylish.",
-    },
-    {
-      id: 2,
-      name: "Adam Brown",
-      img: "https://tse1.explicit.bing.net/th/id/OIP.mDzsfikoyDMd_vVWuXgXzAHaEc?w=1650&h=990&rs=1&pid=ImgDetMain&o=7&rm=3",
-      description:
-        "Passionate about creative cuts and trendy styles. Combines traditional barbering techniques with modern trends to create haircuts perfectly suited to each client's personality.",
-    },
-    {
-      id: 3,
-      name: "Michael Wilson",
-      img: "https://tse1.explicit.bing.net/th/id/OIP.mDzsfikoyDMd_vVWuXgXzAHaEc?w=1650&h=990&rs=1&pid=ImgDetMain&o=7&rm=3",
-      description:
-        "Passionate about creative cuts and trendy styles. Combines traditional barbering techniques with modern trends to create haircuts perfectly suited to each client's personality.",
-    },
-    {
-      id: 4,
-      name: "James Taylor",
-      img: "https://tse1.explicit.bing.net/th/id/OIP.mDzsfikoyDMd_vVWuXgXzAHaEc?w=1650&h=990&rs=1&pid=ImgDetMain&o=7&rm=3",
-      description:
-        "Passionate about creative cuts and trendy styles. Combines traditional barbering techniques with modern trends to create haircuts perfectly suited to each client's personality.",
-    },
-  ];
-
-  const createBooking = (data) => {
-    console.log(
-      "Created new booking, service: " +
-        data.serviceId +
-        " barber: " +
-        data.employeeId,
-    );
-  };
+  const getBarbers = useQuery({
+    queryKey: ["barbers"],
+    queryFn: () => getAllEmployees(),
+    staleTime: 120000,
+  });
 
   const mutation = useMutation({
-    mutationFn: createBooking,
-    onSuccess: async () => {
+    mutationFn: (data) => createBooking(data),
+    onSuccess: async (message) => {
       await Promise.all([
         // Invalidate and refetch
         queryClient.invalidateQueries({ queryKey: ["bookings"] }),
       ]);
       toast.current.show({
         severity: "success",
-        summary: "Created booking",
+        summary: message,
         life: 3000,
       });
 
@@ -80,7 +50,7 @@ function BookAppointmentPage() {
     onError: (error) => {
       toast.current.show({
         severity: "error",
-        summary: "Could not create the booking.",
+        summary: error.message || "Internal server error.",
         sticky: true,
       });
     },
@@ -93,8 +63,9 @@ function BookAppointmentPage() {
   } = useForm({
     defaultValues: {
       startTime: "",
-      serviceId: null,
+      clientId: 1,
       employeeId: null,
+      serviceId: null,
     },
   });
 
@@ -114,7 +85,7 @@ function BookAppointmentPage() {
         <fieldset className={styles.selectionGroup}>
           <legend>1. Choose a service</legend>
           <div className={styles.optionsGrid}>
-            {getServices.map((service) => (
+            {getServices.data?.map((service) => (
               <label className={styles.optionCard} key={service.id}>
                 <Controller
                   name="serviceId"
@@ -131,14 +102,14 @@ function BookAppointmentPage() {
                 <span>{service.name}</span>
               </label>
             ))}
-            {errors.serviceId && <Message text={errors.serviceId.message} />}
           </div>
+          {errors.serviceId && <Message text={errors.serviceId.message} />}
         </fieldset>
 
         <fieldset className={styles.selectionGroup}>
           <legend>2. Choose a barber</legend>
           <div className={styles.optionsGrid}>
-            {getBarbers.map((barber) => (
+            {getBarbers.data?.map((barber) => (
               <label className={styles.optionCard} key={barber.id}>
                 <Controller
                   name="employeeId"
@@ -152,16 +123,40 @@ function BookAppointmentPage() {
                     />
                   )}
                 />
-                <span>{barber.name}</span>
-                <img
+                <span>
+                  {barber.firstName} {barber.lastName}
+                </span>
+                {/* <img
                   className={styles.barberImage}
                   src={barber.img}
                   alt={barber.name}
-                />
+                /> */}
               </label>
             ))}
-            {errors.employeeId && <Message text={errors.employeeId.message} />}
           </div>
+          {errors.employeeId && <Message text={errors.employeeId.message} />}
+        </fieldset>
+
+        <fieldset className={styles.selectionGroup}>
+          <legend>3. Choose a time</legend>
+          <div className={styles.optionsGrid}>
+            <label className={styles.calendarInput}>
+              <Controller
+                name="startTime"
+                control={control}
+                rules={{ required: "Choose a time." }}
+                render={({ field }) => (
+                  <Calendar
+                    value={field.value}
+                    onChange={(e) => field.onChange(e.value)}
+                    showTime
+                    hourFormat="24"
+                  />
+                )}
+              />
+            </label>
+          </div>
+          {errors.startTime && <Message text={errors.startTime.message} />}
         </fieldset>
 
         <Button
