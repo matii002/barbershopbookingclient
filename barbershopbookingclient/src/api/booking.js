@@ -1,7 +1,13 @@
-const API_URL = "http://localhost:8080/barbershopbookingapi/booking";
+const API_URL = "/api/booking";
 
-export const getBookings = async () => {
-  const response = await fetch(`${API_URL}/all`);
+export const getBookings = async ({ page, size, sort }) => {
+  const urlParams = new URLSearchParams({
+    page,
+    size,
+    sort,
+  });
+  const response = await fetch(`${API_URL}/all?${urlParams.toString()}`);
+
   return response.json();
 };
 
@@ -33,6 +39,22 @@ export const updateBooking = async (updatedData) => {
 
   if (!response.ok) {
     throw new Error("Failed to update the reservation.");
+  }
+
+  return response.text();
+};
+
+export const createBooking = async (bookingData) => {
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(bookingData),
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to create the reservation.");
   }
 
   return response.text();

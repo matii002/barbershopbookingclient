@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8080/barbershopbookingapi/status";
+const API_URL = "/api/status";
 
 export const getStatuses = async () => {
   const response = await fetch(API_URL);

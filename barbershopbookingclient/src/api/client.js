@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8080/barbershopbookingapi/client";
+const API_URL = "/api/client";
 
 export const get4MatchedClient = async (firstName, lastName) => {
   const params = new URLSearchParams({ firstName, lastName });

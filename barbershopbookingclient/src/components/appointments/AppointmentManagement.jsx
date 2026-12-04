@@ -19,14 +19,17 @@ function AppointmentManagement() {
   const [visible, setVisible] = useState(false);
   const [appointmentId, setAppointmentId] = useState(null);
   const [popupTarget, setPopupTarget] = useState(null);
+  const [page, setPage] = useState(0);
+  const [rowsPerPage, setRowsPerPage] = useState(5);
 
   const queryClient = useQueryClient();
 
   const navigate = useNavigate();
 
   const bookings = useQuery({
-    queryKey: ["bookings"],
-    queryFn: () => getBookings(),
+    queryKey: ["bookings", page, rowsPerPage],
+    queryFn: () =>
+      getBookings({ page: page, size: rowsPerPage, sort: "startTime" }),
     staleTime: 120000,
   });
 
@@ -70,8 +73,15 @@ function AppointmentManagement() {
         tableStyle={{ minWidth: "50rem" }}
         dataKey="id"
         paginator
-        rows={5}
+        rows={rowsPerPage}
+        first={page * rowsPerPage}
+        onPage={(e) => {
+          setPage(e.page);
+          setRowsPerPage(e.rows);
+        }}
+        totalRecords={bookings?.data?.customPage?.totalElements}
         rowsPerPageOptions={[5, 10, 25]}
+        lazy
       >
         <Column
           field="startTime"
