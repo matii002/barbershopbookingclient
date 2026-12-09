@@ -13,6 +13,7 @@ import { deleteBooking } from "@/api/booking";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
 import StatusTemplate from "@/components/StatusTemplate.jsx";
+import { ProgressSpinner } from "primereact/progressspinner";
 
 function AppointmentManagement() {
   const toast = useRef(null);
@@ -56,7 +57,9 @@ function AppointmentManagement() {
     setVisible(false);
   };
 
-  return (
+  return bookings.isLoading ? (
+    <ProgressSpinner />
+  ) : (
     <div>
       <Toast ref={toast} />
       <ConfirmPopup
