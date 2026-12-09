@@ -19,13 +19,13 @@ function BookAppointmentPage() {
   const toast = useRef();
   const navigate = useNavigate();
 
-  const getServices = useQuery({
+  const services = useQuery({
     queryKey: ["barberServices"],
     queryFn: () => getAllBarberServices(),
     staleTime: 120000,
   });
 
-  const getBarbers = useQuery({
+  const barbers = useQuery({
     queryKey: ["barbers"],
     queryFn: () => getAllEmployees(),
     staleTime: 120000,
@@ -74,7 +74,7 @@ function BookAppointmentPage() {
     mutation.mutate(data);
   };
 
-  return getServices.isLoading || getBarbers.isLoading ? (
+  return services.isLoading || barbers.isLoading ? (
     <ProgressSpinner />
   ) : (
     <div className={styles.BookAppointmentContainer}>
@@ -88,7 +88,7 @@ function BookAppointmentPage() {
         <fieldset className={styles.selectionGroup}>
           <legend>1. Choose a service</legend>
           <div className={styles.optionsGrid}>
-            {getServices.data?.map((service) => (
+            {services.data?.map((service) => (
               <label className={styles.optionCard} key={service.id}>
                 <Controller
                   name="serviceId"
@@ -112,7 +112,7 @@ function BookAppointmentPage() {
         <fieldset className={styles.selectionGroup}>
           <legend>2. Choose a barber</legend>
           <div className={styles.optionsGrid}>
-            {getBarbers.data?.map((barber) => (
+            {barbers.data?.map((barber) => (
               <label className={styles.optionCard} key={barber.id}>
                 <Controller
                   name="employeeId"
