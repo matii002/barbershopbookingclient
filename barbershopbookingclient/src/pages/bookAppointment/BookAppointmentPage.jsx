@@ -12,6 +12,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getAllEmployees } from "@/api/employee";
 import { Calendar } from "primereact/calendar";
 import { createBooking } from "@/api/booking";
+import { ProgressSpinner } from "primereact/progressspinner";
 
 function BookAppointmentPage() {
   const queryClient = useQueryClient();
@@ -73,7 +74,9 @@ function BookAppointmentPage() {
     mutation.mutate(data);
   };
 
-  return (
+  return getServices.isLoading || getBarbers.isLoading ? (
+    <ProgressSpinner />
+  ) : (
     <div className={styles.BookAppointmentContainer}>
       <Toast ref={toast} />
       <form
