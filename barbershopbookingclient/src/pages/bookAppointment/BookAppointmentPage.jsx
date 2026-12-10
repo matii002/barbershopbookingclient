@@ -13,6 +13,7 @@ import { getAllEmployees } from "@/api/employee";
 import { Calendar } from "primereact/calendar";
 import { createBooking } from "@/api/booking";
 import { ProgressSpinner } from "primereact/progressspinner";
+import { toLocalDataTime } from "@/utils";
 
 function BookAppointmentPage() {
   const queryClient = useQueryClient();
@@ -71,7 +72,10 @@ function BookAppointmentPage() {
   });
 
   const onSubmit = (data) => {
-    mutation.mutate(data);
+    mutation.mutate({
+      ...data,
+      startTime: toLocalDataTime(data.startTime),
+    });
   };
 
   return services.isLoading || barbers.isLoading ? (
@@ -154,6 +158,7 @@ function BookAppointmentPage() {
                     onChange={(e) => field.onChange(e.value)}
                     showTime
                     hourFormat="24"
+                    dateFormat="dd/mm/yy"
                   />
                 )}
               />
