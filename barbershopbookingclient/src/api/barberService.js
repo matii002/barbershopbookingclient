@@ -10,3 +10,13 @@ export const getAllBarberServices = async () => {
 
   return data;
 };
+
+export const deleteService = async (serviceId) => {
+  const response = await fetch(`${API_URL}/${serviceId}`, {
+    method: "DELETE",
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to delete service.");
+  }
+};
