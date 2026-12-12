@@ -99,7 +99,11 @@ function AppointmentManagement() {
         <Column field="clientName" header="Client name"></Column>
         <Column field="employeeName" header="Employee name"></Column>
         <Column field="serviceName" header="Service"></Column>
-        <Column field="price" header="Price"></Column>
+        <Column
+          field="price"
+          header="Price"
+          body={(booking) => `${booking.price} PLN`}
+        ></Column>
         <Column
           header="Options"
           body={(appointment) => (
