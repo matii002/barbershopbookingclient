@@ -3,8 +3,8 @@ import MainPage from "@/pages/MainPage";
 import BookAppointmentPage from "@/pages/bookAppointment/BookAppointmentPage";
 import DashboardClient from "@/DashboardClient";
 import LoginPage from "./pages/LoginPage";
-import AppointmentManagement from "@/components/appointments/AppointmentManagement";
-import EditAppointment from "@/components/appointments/EditAppointment";
+import AppointmentManagement from "@/pages/appointments/AppointmentManagement";
+import EditAppointment from "@/pages/appointments/EditAppointment";
 import ServiceManagementPage from "@/pages/serviceManagement/ServiceManagementPage";
 
 const router = createBrowserRouter([

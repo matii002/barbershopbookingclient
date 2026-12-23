@@ -190,6 +190,7 @@ function EditAppointment() {
               minLength="4"
               field="label"
               className={styles.field}
+              placeholder="Employee's first and last name"
             />
           )}
         />
