@@ -16,18 +16,6 @@ export const getBookingById = async (bookingId) => {
   return response.json();
 };
 
-export const deleteBooking = async (bookingId) => {
-  const response = await fetch(`${API_URL}/${bookingId}`, {
-    method: "DELETE",
-  });
-
-  if (!response.ok) {
-    throw new Error("Failed to delete booking");
-  }
-
-  return response.text();
-};
-
 export const updateBooking = async (updatedData) => {
   const response = await fetch(API_URL, {
     method: "PUT",
