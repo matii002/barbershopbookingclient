@@ -8,6 +8,7 @@ import { Toast } from "primereact/toast";
 import EditButton from "@/components/button/EditButton";
 import styles from "@/assets/styles/ServiceManagement.module.css";
 import { useNavigate } from "react-router";
+import AddButton from "@/components/button/AddButton";
 
 export default function ServicePage() {
   const toast = useRef(null);
@@ -18,6 +19,15 @@ export default function ServicePage() {
     queryFn: () => getAllBarberServices(),
     staleTime: 120000,
   });
+
+  const headerTemplate = () => (
+    <div className={styles.header}>
+      <AddButton
+        label="Add Service"
+        onClick={() => navigate("/services/create-service")}
+      />
+    </div>
+  );
 
   return services.isLoading ? (
     <ProgressSpinner />
@@ -31,6 +41,7 @@ export default function ServicePage() {
         paginator
         rows={25}
         rowsPerPageOptions={[5, 10, 25]}
+        header={headerTemplate()}
       >
         <Column field="name" header="Service"></Column>
         <Column
