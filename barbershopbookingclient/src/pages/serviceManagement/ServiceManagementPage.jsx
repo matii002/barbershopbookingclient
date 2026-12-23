@@ -48,7 +48,7 @@ export default function ServicePage() {
           body={(service) => (
             <div className={styles.buttonContainer}>
               <EditButton
-                onClick={() => navigate(`/edit-service/${service.id}`)}
+                onClick={() => navigate(`/services/${service.id}/edit`)}
               />
             </div>
           )}

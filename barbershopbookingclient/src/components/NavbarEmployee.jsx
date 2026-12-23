@@ -25,7 +25,7 @@ function Navbar() {
       icon: "pi pi-fw pi-calendar",
       template: (item, options) => (
         <Link
-          to="/book-appointment"
+          to="/create-booking"
           className={options.className}
           onClick={options.onClick}
         >
@@ -53,7 +53,7 @@ function Navbar() {
       icon: "pi pi-fw pi-user",
       template: (item, options) => (
         <Link
-          to="/appointments"
+          to="/bookings"
           className={options.className}
           onClick={options.onClick}
         >

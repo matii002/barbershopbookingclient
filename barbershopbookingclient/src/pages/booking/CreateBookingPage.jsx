@@ -1,4 +1,4 @@
-import styles from "@/assets/styles/BookAppointment.module.css";
+import styles from "@/assets/styles/CreateBooking.module.css";
 import { RadioButton } from "primereact/radiobutton";
 import { Button } from "primereact/button";
 import { useForm, Controller } from "react-hook-form";
@@ -15,7 +15,7 @@ import { createBooking } from "@/api/booking";
 import { ProgressSpinner } from "primereact/progressspinner";
 import { toLocalDataTime } from "@/utils";
 
-function BookAppointmentPage() {
+function CreateBookingPage() {
   const queryClient = useQueryClient();
   const toast = useRef();
   const navigate = useNavigate();
@@ -176,4 +176,4 @@ function BookAppointmentPage() {
     </div>
   );
 }
-export default BookAppointmentPage;
+export default CreateBookingPage;

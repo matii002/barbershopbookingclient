@@ -1,7 +1,7 @@
 import { DataTable } from "primereact/datatable";
 import { Column } from "primereact/column";
 import EditButton from "@/components/button/EditButton";
-import styles from "@/assets/styles/AppointmentManager.module.css";
+import styles from "@/assets/styles/BookingManagement.module.css";
 import { Toast } from "primereact/toast";
 import { useRef, useState } from "react";
 import { getBookings } from "@/api/booking";
@@ -11,7 +11,7 @@ import { useNavigate } from "react-router";
 import StatusTemplate from "@/components/StatusTemplate.jsx";
 import { ProgressSpinner } from "primereact/progressspinner";
 
-function AppointmentManagement() {
+function BookingManagementPage() {
   const toast = useRef(null);
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(5);
@@ -65,10 +65,10 @@ function AppointmentManagement() {
         ></Column>
         <Column
           header="Options"
-          body={(appointment) => (
+          body={(booking) => (
             <div className={styles.buttonContainer}>
               <EditButton
-                onClick={() => navigate(`/appointments/${appointment.id}/edit`)}
+                onClick={() => navigate(`/bookings/${booking.id}/edit`)}
               />
             </div>
           )}
@@ -77,4 +77,4 @@ function AppointmentManagement() {
     </div>
   );
 }
-export default AppointmentManagement;
+export default BookingManagementPage;

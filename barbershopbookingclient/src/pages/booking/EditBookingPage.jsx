@@ -2,7 +2,7 @@ import { Button } from "primereact/button";
 import { Calendar } from "primereact/calendar";
 import { Dropdown } from "primereact/dropdown";
 import { AutoComplete } from "primereact/autocomplete";
-import styles from "@/assets/styles/EditAppointment.module.css";
+import styles from "@/assets/styles/EditBooking.module.css";
 import { getStatuses } from "@/api/status";
 import { getAllBarberServices } from "@/api/barberService";
 import { get4MatchedEmployee } from "@/api/employee";
@@ -17,7 +17,7 @@ import { toLocalDataTime } from "@/utils";
 import StatusTemplate from "@/components/StatusTemplate.jsx";
 import { Message } from "primereact/message";
 
-function EditAppointment() {
+function EditBookingPage() {
   const [employeeSuggestions, setEmployeeSuggestions] = useState([]);
   const statusTeplate = (status) => <StatusTemplate status={status} />;
   const { bookingId } = useParams();
@@ -206,4 +206,4 @@ function EditAppointment() {
     </section>
   );
 }
-export default EditAppointment;
+export default EditBookingPage;

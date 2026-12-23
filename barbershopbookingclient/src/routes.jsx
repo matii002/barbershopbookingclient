@@ -1,10 +1,10 @@
 import { createBrowserRouter } from "react-router";
 import MainPage from "@/pages/MainPage";
-import BookAppointmentPage from "@/pages/bookAppointment/BookAppointmentPage";
+import CreateBookingPage from "@/pages/booking/CreateBookingPage";
 import DashboardClient from "@/DashboardClient";
-import LoginPage from "./pages/LoginPage";
-import AppointmentManagement from "@/pages/appointments/AppointmentManagement";
-import EditAppointment from "@/pages/appointments/EditAppointment";
+import LoginPage from "@/pages/LoginPage";
+import BookingManagementPage from "@/pages/booking/BookingManagementPage";
+import EditBookingPage from "@/pages/booking/EditBookingPage";
 import ServiceManagementPage from "@/pages/serviceManagement/ServiceManagementPage";
 
 const router = createBrowserRouter([
@@ -18,8 +18,8 @@ const router = createBrowserRouter([
         element: <MainPage />,
       },
       {
-        path: "/book-appointment",
-        element: <BookAppointmentPage />,
+        path: "/create-booking",
+        element: <CreateBookingPage />,
       },
       {
         path: "/login",
@@ -30,12 +30,12 @@ const router = createBrowserRouter([
         element: <LoginPage />,
       },
       {
-        path: "/appointments",
-        element: <AppointmentManagement />,
+        path: "/bookings",
+        element: <BookingManagementPage />,
       },
       {
-        path: "/appointments/:bookingId/edit",
-        element: <EditAppointment />,
+        path: "/bookings/:bookingId/edit",
+        element: <EditBookingPage />,
       },
       {
         path: "/services",
