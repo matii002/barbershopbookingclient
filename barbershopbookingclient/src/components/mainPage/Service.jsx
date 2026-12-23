@@ -22,7 +22,7 @@ function Service() {
       <p className={styles.serviceDescription}>
         Book an appointment today and experience the difference!
       </p>
-      <Link to="/book-appointment" className={styles.serviceButton}>
+      <Link to="/create-booking" className={styles.serviceButton}>
         Book Now
       </Link>
     </div>
