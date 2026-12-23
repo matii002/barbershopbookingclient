@@ -5,7 +5,7 @@ import DashboardClient from "@/DashboardClient";
 import LoginPage from "./pages/LoginPage";
 import AppointmentManagement from "@/components/appointments/AppointmentManagement";
 import EditAppointment from "@/components/appointments/EditAppointment";
-import ServiceManagementPage from "@/pages/ServiceManagementPage";
+import ServiceManagementPage from "@/pages/serviceManagement/ServiceManagementPage";
 
 const router = createBrowserRouter([
   {
@@ -34,7 +34,7 @@ const router = createBrowserRouter([
         element: <AppointmentManagement />,
       },
       {
-        path: "/edit-appointment/:bookingId",
+        path: "/appointments/:bookingId/edit",
         element: <EditAppointment />,
       },
       {
