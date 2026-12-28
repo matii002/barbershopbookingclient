@@ -55,6 +55,11 @@ export default function ServicePage() {
           body={(service) => `${service.price} PLN`}
         ></Column>
         <Column
+          field="active"
+          header="Active"
+          body={(service) => (service.active ? "Yes" : "No")}
+        ></Column>
+        <Column
           header="Options"
           body={(service) => (
             <div className={styles.buttonContainer}>
