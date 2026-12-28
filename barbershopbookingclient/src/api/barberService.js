@@ -26,3 +26,29 @@ export const createBarberService = async (serviceData) => {
 
   return response.text();
 };
+
+export const updateBarberService = async (serviceData) => {
+  const response = await fetch(API_URL, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(serviceData),
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to update barber service.");
+  }
+
+  return response.text();
+};
+
+export const getBarberServiceById = async (serviceId) => {
+  const response = await fetch(`${API_URL}/${serviceId}`);
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error("Failed to retrieve barber service.");
+  }
+  return data;
+};

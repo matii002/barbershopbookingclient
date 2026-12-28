@@ -47,6 +47,10 @@ const router = createBrowserRouter([
         path: "/services/create-service",
         element: <CreateServicePage />,
       },
+      {
+        path: "/services/:serviceId/edit",
+        element: <EditServicePage />,
+      },
     ],
   },
 ]);
