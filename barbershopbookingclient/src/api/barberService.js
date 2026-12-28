@@ -10,3 +10,19 @@ export const getAllBarberServices = async () => {
 
   return data;
 };
+
+export const createBarberService = async (serviceData) => {
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(serviceData),
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to create barber service.");
+  }
+
+  return response.text();
+};

@@ -6,6 +6,8 @@ import LoginPage from "@/pages/LoginPage";
 import BookingManagementPage from "@/pages/booking/BookingManagementPage";
 import EditBookingPage from "@/pages/booking/EditBookingPage";
 import ServiceManagementPage from "@/pages/serviceManagement/ServiceManagementPage";
+import CreateServicePage from "@/pages/serviceManagement/CreateServicePage";
+import EditServicePage from "@/pages/serviceManagement/EditServicePage";
 
 const router = createBrowserRouter([
   {
@@ -40,6 +42,10 @@ const router = createBrowserRouter([
       {
         path: "/services",
         element: <ServiceManagementPage />,
+      },
+      {
+        path: "/services/create-service",
+        element: <CreateServicePage />,
       },
     ],
   },
