@@ -9,6 +9,7 @@ import ServiceManagementPage from "@/pages/serviceManagement/ServiceManagementPa
 import CreateServicePage from "@/pages/serviceManagement/CreateServicePage";
 import EditServicePage from "@/pages/serviceManagement/EditServicePage";
 import EmployeePage from "@/pages/employee/EmployeePage";
+import EditEmployeePage from "./pages/employee/EditEmployeePage";
 
 const router = createBrowserRouter([
   {
@@ -55,6 +56,10 @@ const router = createBrowserRouter([
       {
         path: "/employees",
         element: <EmployeePage />,
+      },
+      {
+        path: "/employees/:employeeId/edit",
+        element: <EditEmployeePage />,
       },
     ],
   },
