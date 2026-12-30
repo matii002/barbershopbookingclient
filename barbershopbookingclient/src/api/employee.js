@@ -18,3 +18,40 @@ export const getAllEmployees = async () => {
 
   return data;
 };
+
+export const getEmployeeById = async (employeeId) => {
+  const response = await fetch(`${API_URL}/${employeeId}`);
+  return response.json();
+};
+
+export const updateEmployee = async (updatedData) => {
+  const response = await fetch(API_URL, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(updatedData),
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to update the employee.");
+  }
+
+  return response.text();
+};
+
+export const createEmployee = async (employeeData) => {
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(employeeData),
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to create the employee.");
+  }
+
+  return response.text();
+};
