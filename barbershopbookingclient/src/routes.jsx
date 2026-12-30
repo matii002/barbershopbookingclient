@@ -9,7 +9,8 @@ import ServiceManagementPage from "@/pages/serviceManagement/ServiceManagementPa
 import CreateServicePage from "@/pages/serviceManagement/CreateServicePage";
 import EditServicePage from "@/pages/serviceManagement/EditServicePage";
 import EmployeePage from "@/pages/employee/EmployeePage";
-import EditEmployeePage from "./pages/employee/EditEmployeePage";
+import EditEmployeePage from "@/pages/employee/EditEmployeePage";
+import CreateEmployeePage from "@/pages/employee/CreateEmployeePage";
 
 const router = createBrowserRouter([
   {
@@ -22,8 +23,16 @@ const router = createBrowserRouter([
         element: <MainPage />,
       },
       {
+        path: "/bookings",
+        element: <BookingManagementPage />,
+      },
+      {
         path: "/create-booking",
         element: <CreateBookingPage />,
+      },
+      {
+        path: "/bookings/:bookingId/edit",
+        element: <EditBookingPage />,
       },
       {
         path: "/login",
@@ -33,14 +42,7 @@ const router = createBrowserRouter([
         path: "/logout",
         element: <LoginPage />,
       },
-      {
-        path: "/bookings",
-        element: <BookingManagementPage />,
-      },
-      {
-        path: "/bookings/:bookingId/edit",
-        element: <EditBookingPage />,
-      },
+
       {
         path: "/services",
         element: <ServiceManagementPage />,
@@ -56,6 +58,10 @@ const router = createBrowserRouter([
       {
         path: "/employees",
         element: <EmployeePage />,
+      },
+      {
+        path: "/employees/create-employee",
+        element: <CreateEmployeePage />,
       },
       {
         path: "/employees/:employeeId/edit",
