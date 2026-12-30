@@ -34,7 +34,6 @@ export default function EmployeePage() {
     { field: "lastName", header: "Last name" },
     { field: "email", header: "Email" },
     { field: "phone", header: "Phone" },
-    { field: "active", header: "Active" },
   ];
 
   return Employees.isLoading ? (
@@ -54,6 +53,11 @@ export default function EmployeePage() {
         {data.map((item) => (
           <Column field={item.field} header={item.header}></Column>
         ))}
+        <Column
+          field="active"
+          header="Active"
+          body={(employee) => (employee.active === true ? "Yes" : "No")}
+        ></Column>
         <Column
           header="Options"
           body={(employee) => (
